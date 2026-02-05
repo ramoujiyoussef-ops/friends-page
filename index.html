@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Friends Check</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#141e30,#243b55);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow:hidden;
+  color:white;
+}
+
+/* shapes */
+.shape{
+  position:absolute;
+  opacity:0.2;
+}
+.circle{
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  background:#00e5ff;
+  top:10%;
+  left:10%;
+}
+.square{
+  width:150px;
+  height:150px;
+  background:#7c4dff;
+  bottom:15%;
+  right:15%;
+}
+.triangle{
+  width:0;
+  height:0;
+  border-left:80px solid transparent;
+  border-right:80px solid transparent;
+  border-bottom:140px solid #ff9100;
+  top:20%;
+  right:10%;
+}
+
+/* card */
+.card{
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(12px);
+  padding:35px;
+  width:350px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+  z-index:2;
+}
+
+.card h1{
+  margin-bottom:8px;
+}
+
+.wish{
+  font-size:14px;
+  opacity:0.85;
+  margin-bottom:15px;
+}
+
+.question{
+  margin-bottom:20px;
+  font-size:16px;
+}
+
+/* BMW animation */
+.car{
+  width:120px;
+  margin:15px auto;
+  animation: drive 4s ease-in-out infinite;
+}
+
+@keyframes drive{
+  0%{ transform:translateX(-80px); opacity:0; }
+  30%{ opacity:1; }
+  50%{ transform:translateX(0); }
+  70%{ transform:translateX(0); }
+  100%{ transform:translateX(80px); opacity:0; }
+}
+
+/* buttons */
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+  margin:8px;
+}
+
+#yes{
+  background:#00e5ff;
+  color:black;
+}
+
+#no{
+  background:#ff5252;
+  color:white;
+}
+
+#result{
+  margin-top:18px;
+  font-weight:bold;
+  color:#a7ffeb;
+}
+</style>
+</head>
+
+<body>
+
+<div class="shape circle"></div>
+<div class="shape square"></div>
+<div class="shape triangle"></div>
+
+<div class="card">
+  <h1>Friends Check 🤝</h1>
+
+  <div class="wish">
+    Wishing you success and a BMW in your future garage 🚘
+  </div>
+
+  <!-- BMW animation (emoji safe) -->
+  <div class="car">🚘</div>
+
+  <div class="question">
+    We good as friends?
+  </div>
+
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const result = document.getElementById("result");
+
+yes.onclick = () => {
+  result.innerHTML = "Respect 🤝 Keep pushing… BMW loading 🚘🔥";
+};
+
+no.onmouseover = () => {
+  no.style.position = "absolute";
+  no.style.left = Math.random()*80 + "%";
+  no.style.top  = Math.random()*80 + "%";
+};
+</script>
+
+</body>
+</html>
